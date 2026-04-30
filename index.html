@@ -160,7 +160,7 @@
             </div>
         </div>
         <div class="footer-info">
-            * O corte depende de como será feito. Em bolos de 20cm, cortes verticais podem atender até 40-50 pessoas.
+            * O corte depende de como será feito. Em bolos de 20cm, cortes verticais podem atender até 30 pessoas.
         </div>
         <div class="nav-btns">
             <button class="btn-next" onclick="next(2)">Próximo</button>
@@ -169,10 +169,13 @@
 
     <!-- PASSO 2 -->
     <div class="step" id="step2">
-        <h2>Passo 02 - Qual o recheio? (Escolha 1)</h2>
+        <h2>Passo 02 - Qual o recheio? (Escolha a Combinação ou sabor único nas duas camadas)</h2>
         <div class="option-group">
             <div class="option-btn" onclick="select('filling', 'Brigadeiro Gourmet', 0, this)">
                 <span>Brigadeiro Gourmet</span> <span class="badge">Tradicional</span>
+            </div>
+      	   <div class="option-btn" onclick="select('filling', 'Ninho', 0, this)">
+                <span>Ninho</span> <span class="badge">Tradicional</span>
             </div>
             <div class="option-btn" onclick="select('filling', 'Brigadeiro Gourmet e Ninho', 0, this)">
                 <span>Brigadeiro e Ninho</span> <span class="badge">Tradicional</span>
@@ -187,10 +190,10 @@
                 <span>Beijinho (Coco)</span> <span class="badge">Tradicional</span>
             </div>
             <div class="option-btn" onclick="select('filling', 'Geleia de Morango com Ninho', 30, this)">
-                <span>Morango com Ninho</span> <span class="badge">Premium</span>
+                <span>Geleia de Morango com Ninho</span> <span class="badge">Premium</span>
             </div>
             <div class="option-btn" onclick="select('filling', 'Geleia de Maracujá com Ninho', 30, this)">
-                <span>Maracujá com Ninho</span> <span class="badge">Premium</span>
+                <span>Geleia de Maracujá com Ninho</span> <span class="badge">Premium</span>
             </div>
             <div class="option-btn" onclick="select('filling', 'Castanha com Brigadeiro', 30, this)">
                 <span>Castanha com Brigadeiro</span> <span class="badge">Premium</span>
@@ -259,7 +262,7 @@
             `📏 *Tamanho:* ${choices.size.text}\n` +
             `😋 *Recheio:* ${choices.filling.text}\n` +
             `🍰 *Massa:* ${choices.dough.text}\n\n` +
-            `💰 *Valor Final:* R$ ${total.toFixed(2).replace('.', ',')}`
+            `💰 *Valor Final a ser CONFIRMADO:* R$ ${total.toFixed(2).replace('.', ',')}`
         ).replace(/%5Cn/g, '%0A');
 
         window.open(`https://wa.me/557996035229?text=${msg}`, '_blank');
