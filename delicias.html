@@ -194,6 +194,13 @@
       border-color: #6b0024;
     }
 
+    .campo-dica {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #6c5a5f;
+    }
+
     .frete-aviso {
       font-size: 0.82rem;
       color: #5c001e;
@@ -257,7 +264,8 @@
 </head>
 <body>
   <div class="card">
-    
+    <a href="index.html" class="voltar">← Voltar para o início</a>
+
     <header>
       <h1>CakeDelicia</h1>
       <h2>Faça seu Pedido/Reserva</h2>
@@ -294,6 +302,12 @@
         </select>
       </div>
 
+      <div class="campo">
+        <label for="endereco-ref">Endere/Ref *</label>
+        <input type="text" id="endereco-ref" placeholder="Ex.: Rua..., ponto de referência ou Bloco / Apto" required>
+        <small class="campo-dica">Se Ecoville, coloque só o bloco e número do apto.</small>
+      </div>
+
       <p class="frete-aviso">
         Todos os custos de frete de entrega são do cliente para aqueles que não residem no Condomínio EcovillePark.
       </p>
@@ -312,7 +326,6 @@
   </div>
 
   <script>
-    // Troque pelo número do seu WhatsApp com código do país (55) + DDD + número (sem espaços ou traços)
     const TELEFONE_WHATSAPP = "5579996035229";
 
     const produtos = [
@@ -407,10 +420,12 @@
       const nomeInput = document.getElementById("nome-cliente");
       const dataInput = document.getElementById("data-entrega");
       const horarioInput = document.getElementById("horario-entrega");
+      const enderecoInput = document.getElementById("endereco-ref");
 
       const nome = nomeInput.value.trim();
       const dataEntrega = dataInput.value;
       const horario = horarioInput.value;
+      const enderecoRef = enderecoInput.value.trim();
 
       if (itensSelecionados.length === 0) {
         alert("Selecione pelo menos um produto antes de confirmar o pedido.");
@@ -429,27 +444,46 @@
         return;
       }
 
-      let mensagem = "Olá! Gostaria de fazer um pedido/reserva na *CakeDelicia*:\n\n";
+      if (!enderecoRef) {
+        alert("Por favor, preencha Endere/Ref em Dados Entrega.");
+        enderecoInput.focus();
+        return;
+      }
+
+            let mensagem = "🍰 *CakeDelicia* — Novo Pedido / Reserva\n\n";
+      mensagem += "Olá! Gostaria de confirmar o seguinte pedido:\n\n";
       let total = 0;
 
       itensSelecionados.forEach(p => {
         const subtotal = p.preco * p.qtd;
         total += subtotal;
-        mensagem += `• ${p.qtd}x ${p.nome} (${formatarMoeda(p.preco)} cada) = ${formatarMoeda(subtotal)}\n`;
+        mensagem += `• ${p.qtd}x ${p.nome} (${formatarMoeda(p.preco)} un.) — *${formatarMoeda(subtotal)}*\n`;
       });
 
-      mensagem += "\n*Dados Entrega*\n";
-      mensagem += `• Nome: ${nome}\n`;
-      mensagem += `• Data Entrega: ${formatarDataBR(dataEntrega)}\n`;
-      mensagem += `• Horário: ${horario}\n`;
-      mensagem += `• Frete: por conta do cliente para não moradores do Condomínio EcovillePark\n`;
-      mensagem += `\n*Total: ${formatarMoeda(total)}*`;
+      mensagem += "\n📍 *Dados Entrega*\n";
+      mensagem += `👤 Nome: ${nome}\n`;
+      mensagem += `📅 Data Entrega: ${formatarDataBR(dataEntrega)}\n`;
+      mensagem += `⏰ Horário: ${horario}\n`;
+      mensagem += `🏠 Endere/Ref: ${enderecoRef}\n`;
+      mensagem += `🚚 Frete: por conta do cliente para não moradores do Condomínio EcovillePark\n`;
+      mensagem += `\n💰 *Total: ${formatarMoeda(total)}*`;
+
 
       const url = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
-      window.open(url, "_blank");
+      const novaJanela = window.open(url, "_blank", "noopener,noreferrer");
+      if (!novaJanela) {
+        window.location.assign(url);
+      }
     }
 
     renderizarProdutos();
+
+    const dataInput = document.getElementById("data-entrega");
+    const hoje = new Date();
+    const yyyy = hoje.getFullYear();
+    const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dd = String(hoje.getDate()).padStart(2, "0");
+    dataInput.min = `${yyyy}-${mm}-${dd}`;
   </script>
 </body>
 </html>
