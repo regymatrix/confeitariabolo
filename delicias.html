@@ -95,8 +95,16 @@
       font-size: 0.95rem;
       font-weight: 600;
       color: #2c1c20;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       line-height: 1.25;
+    }
+
+    .produto-subtitulo {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #6c5a5f;
+      margin-bottom: 4px;
+      line-height: 1.2;
     }
 
     .produto-preco {
@@ -363,6 +371,14 @@
         preco: 60.00,
         imagem: "imagens/05_BoloVulcao.jpg",
         qtd: 0
+      },
+      {
+        id: 6,
+        nome: "06 - Panetone Gourmet Super Trufado",
+        subtitulo: "com embalagem de presente",
+        preco: 60.00,
+        imagem: "imagens/06_PanetoneGourmet.jpg",
+        qtd: 0
       }
     ];
 
@@ -378,17 +394,28 @@
       return `${dia}/${mes}/${ano}`;
     }
 
+    function nomeCompletoProduto(produto) {
+      return produto.subtitulo
+        ? `${produto.nome} (${produto.subtitulo})`
+        : produto.nome;
+    }
+
     function renderizarProdutos() {
       const container = document.getElementById("lista-produtos");
       container.innerHTML = "";
 
       produtos.forEach((produto, index) => {
+        const subtituloHtml = produto.subtitulo
+          ? `<div class="produto-subtitulo">${produto.subtitulo}</div>`
+          : "";
+
         const item = document.createElement("div");
         item.className = "produto-item";
         item.innerHTML = `
-          <img src="${produto.imagem}" alt="${produto.nome}" class="produto-img">
+          <img src="${produto.imagem}" alt="${nomeCompletoProduto(produto)}" class="produto-img">
           <div class="produto-info">
             <div class="produto-nome">${produto.nome}</div>
+            ${subtituloHtml}
             <div class="produto-preco">${formatarMoeda(produto.preco)}</div>
           </div>
           <div class="controle-qtd">
@@ -457,7 +484,7 @@
       itensSelecionados.forEach(p => {
         const subtotal = p.preco * p.qtd;
         total += subtotal;
-        mensagem += `• ${p.qtd}x ${p.nome} (${formatarMoeda(p.preco)} un.) — *${formatarMoeda(subtotal)}*\n`;
+        mensagem += `• ${p.qtd}x ${nomeCompletoProduto(p)} (${formatarMoeda(p.preco)} un.) — *${formatarMoeda(subtotal)}*\n`;
       });
 
       const sinalMinimo = total * 0.5;
@@ -472,8 +499,6 @@
       mensagem += `\n💳 *Pagamento via PIX*\n`;
       mensagem += `• Enviar o valor para a chave PIX: *suenileite@gmail.com*\n`;
       mensagem += `• Mínimo de 50% do valor total para confirmar a reserva (*${formatarMoeda(sinalMinimo)}*)`;
-
-
 
       const url = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
       const novaJanela = window.open(url, "_blank", "noopener,noreferrer");
