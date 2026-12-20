@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nossas Delícias - Cake Delícia</title>
+  <title>Nossas Delícias - CakeDelicia</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,52 +16,440 @@
       background-color: #fbf3f4;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: 100vh;
-      padding: 20px;
+      padding: 24px 16px;
     }
 
     .card {
       background-color: #ffffff;
       width: 100%;
-      max-width: 440px;
-      padding: 40px 28px;
+      max-width: 480px;
+      padding: 28px 20px;
       border-radius: 16px;
       box-shadow: 0 8px 24px rgba(107, 0, 36, 0.08);
-      text-align: center;
-    }
-
-    h1 {
-      color: #6b0024;
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      color: #5c001e;
-      font-size: 1.15rem;
-      font-weight: 500;
-      margin-bottom: 28px;
     }
 
     .voltar {
       display: inline-block;
+      margin-bottom: 14px;
       color: #6b0024;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
     .voltar:hover {
       text-decoration: underline;
     }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      color: #6b0024;
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      color: #5c001e;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .lista-produtos {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .produto-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid #e5d5d8;
+      border-radius: 12px;
+      background-color: #fffdfd;
+    }
+
+    .produto-img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid #f0e4e6;
+    }
+
+    .produto-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .produto-nome {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2c1c20;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .produto-preco {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #6b0024;
+    }
+
+    .controle-qtd {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-qtd {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background-color: #6b0024;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-qtd:hover {
+      background-color: #52001b;
+    }
+
+    .btn-qtd:active {
+      transform: scale(0.94);
+    }
+
+    .qtd-valor {
+      min-width: 22px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #2c1c20;
+    }
+
+    .subsecao-entrega {
+      padding: 16px;
+      border: 1px solid #e5d5d8;
+      border-radius: 12px;
+      background-color: #fffdfd;
+      margin-bottom: 18px;
+    }
+
+    .subsecao-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #6b0024;
+      margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 3px solid #6b0024;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .campo:last-of-type {
+      margin-bottom: 10px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2c1c20;
+      margin-bottom: 5px;
+    }
+
+    .campo input,
+    .campo select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d7c3c7;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #2c1c20;
+      background-color: #ffffff;
+    }
+
+    .campo input:focus,
+    .campo select:focus {
+      outline: none;
+      border-color: #6b0024;
+    }
+
+    .frete-aviso {
+      font-size: 0.82rem;
+      color: #5c001e;
+      background-color: #fbf3f4;
+      padding: 10px 12px;
+      border-radius: 8px;
+      line-height: 1.35;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background-color: #fbf3f4;
+      border: 1px solid #ebd7db;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .total-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #5c001e;
+    }
+
+    .total-valor {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #6b0024;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 15px 20px;
+      background-color: #6b0024;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #52001b;
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.98);
+    }
+
+    .aviso {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c5a5f;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>CakeDelicia</h1>
-    <h2>Nossas Delícias</h2>
-    <a href="index.html" class="voltar">← Voltar para o início</a>
+    
+    <header>
+      <h1>CakeDelicia</h1>
+      <h2>Faça seu Pedido/Reserva</h2>
+    </header>
+
+    <div class="lista-produtos" id="lista-produtos"></div>
+
+    <section class="subsecao-entrega" aria-label="Dados Entrega">
+      <h3 class="subsecao-titulo">Dados Entrega</h3>
+
+      <div class="campo">
+        <label for="nome-cliente">Nome *</label>
+        <input type="text" id="nome-cliente" placeholder="Digite seu nome completo" required>
+      </div>
+
+      <div class="campo">
+        <label for="data-entrega">Data Entrega *</label>
+        <input type="date" id="data-entrega" required>
+      </div>
+
+      <div class="campo">
+        <label for="horario-entrega">Horário (08h às 17h)</label>
+        <select id="horario-entrega">
+          <option value="08:00">08:00</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="12:00">12:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+        </select>
+      </div>
+
+      <p class="frete-aviso">
+        Todos os custos de frete de entrega são do cliente para aqueles que não residem no Condomínio EcovillePark.
+      </p>
+    </section>
+
+    <div class="total-box">
+      <span class="total-label">Total</span>
+      <span class="total-valor" id="total-valor">R$ 0,00</span>
+    </div>
+
+    <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
+      Confirmar Pedido no WhatsApp
+    </button>
+
+    <p class="aviso">O pedido só é confirmado se enviar via WhatsApp.</p>
   </div>
+
+  <script>
+    // Troque pelo número do seu WhatsApp com código do país (55) + DDD + número (sem espaços ou traços)
+    const TELEFONE_WHATSAPP = "5579996035229";
+
+    const produtos = [
+      {
+        id: 1,
+        nome: "01 - Panetone Trufado",
+        preco: 37.00,
+        imagem: "imagens/01_Panetone_Trufado.jpg",
+        qtd: 0
+      },
+      {
+        id: 2,
+        nome: "02 - Panetone Gotas de Chocolate",
+        preco: 22.00,
+        imagem: "imagens/02_Panetone_Tradicional.jpg",
+        qtd: 0
+      },
+      {
+        id: 3,
+        nome: "03 - Bolotone Gotas de Chocolate",
+        preco: 45.00,
+        imagem: "imagens/03_BolotoneGotas.jpg",
+        qtd: 0
+      },
+      {
+        id: 4,
+        nome: "04 - Bolotone Frutas Cristalizadas",
+        preco: 45.00,
+        imagem: "imagens/04_BolotoneFrutas.jpg",
+        qtd: 0
+      },
+      {
+        id: 5,
+        nome: "05 - Bolo Vulcão Chocolate Gourmet",
+        preco: 60.00,
+        imagem: "imagens/05_BoloVulcao.jpg",
+        qtd: 0
+      }
+    ];
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function formatarDataBR(dataISO) {
+      const [ano, mes, dia] = dataISO.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function renderizarProdutos() {
+      const container = document.getElementById("lista-produtos");
+      container.innerHTML = "";
+
+      produtos.forEach((produto, index) => {
+        const item = document.createElement("div");
+        item.className = "produto-item";
+        item.innerHTML = `
+          <img src="${produto.imagem}" alt="${produto.nome}" class="produto-img">
+          <div class="produto-info">
+            <div class="produto-nome">${produto.nome}</div>
+            <div class="produto-preco">${formatarMoeda(produto.preco)}</div>
+          </div>
+          <div class="controle-qtd">
+            <button type="button" class="btn-qtd" onclick="alterarQuantidade(${index}, -1)" aria-label="Diminuir">-</button>
+            <span class="qtd-valor" id="qtd-${index}">${produto.qtd}</span>
+            <button type="button" class="btn-qtd" onclick="alterarQuantidade(${index}, 1)" aria-label="Aumentar">+</button>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function alterarQuantidade(index, delta) {
+      const novaQtd = produtos[index].qtd + delta;
+      if (novaQtd < 0) return;
+
+      produtos[index].qtd = novaQtd;
+      document.getElementById(`qtd-${index}`).textContent = novaQtd;
+      atualizarTotal();
+    }
+
+    function atualizarTotal() {
+      const total = produtos.reduce((soma, p) => soma + p.preco * p.qtd, 0);
+      document.getElementById("total-valor").textContent = formatarMoeda(total);
+    }
+
+    function enviarWhatsApp() {
+      const itensSelecionados = produtos.filter(p => p.qtd > 0);
+      const nomeInput = document.getElementById("nome-cliente");
+      const dataInput = document.getElementById("data-entrega");
+      const horarioInput = document.getElementById("horario-entrega");
+
+      const nome = nomeInput.value.trim();
+      const dataEntrega = dataInput.value;
+      const horario = horarioInput.value;
+
+      if (itensSelecionados.length === 0) {
+        alert("Selecione pelo menos um produto antes de confirmar o pedido.");
+        return;
+      }
+
+      if (!nome) {
+        alert("Por favor, preencha o seu nome em Dados Entrega.");
+        nomeInput.focus();
+        return;
+      }
+
+      if (!dataEntrega) {
+        alert("Por favor, informe a Data Entrega.");
+        dataInput.focus();
+        return;
+      }
+
+      let mensagem = "Olá! Gostaria de fazer um pedido/reserva na *CakeDelicia*:\n\n";
+      let total = 0;
+
+      itensSelecionados.forEach(p => {
+        const subtotal = p.preco * p.qtd;
+        total += subtotal;
+        mensagem += `• ${p.qtd}x ${p.nome} (${formatarMoeda(p.preco)} cada) = ${formatarMoeda(subtotal)}\n`;
+      });
+
+      mensagem += "\n*Dados Entrega*\n";
+      mensagem += `• Nome: ${nome}\n`;
+      mensagem += `• Data Entrega: ${formatarDataBR(dataEntrega)}\n`;
+      mensagem += `• Horário: ${horario}\n`;
+      mensagem += `• Frete: por conta do cliente para não moradores do Condomínio EcovillePark\n`;
+      mensagem += `\n*Total: ${formatarMoeda(total)}*`;
+
+      const url = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+
+    renderizarProdutos();
+  </script>
 </body>
 </html>
