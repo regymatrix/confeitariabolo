@@ -450,7 +450,7 @@
         return;
       }
 
-            let mensagem = "🍰 *CakeDelicia* — Novo Pedido / Reserva\n\n";
+      let mensagem = "🍰 *CakeDelicia* — Novo Pedido / Reserva\n\n";
       mensagem += "Olá! Gostaria de confirmar o seguinte pedido:\n\n";
       let total = 0;
 
@@ -460,13 +460,19 @@
         mensagem += `• ${p.qtd}x ${p.nome} (${formatarMoeda(p.preco)} un.) — *${formatarMoeda(subtotal)}*\n`;
       });
 
+      const sinalMinimo = total * 0.5;
+
       mensagem += "\n📍 *Dados Entrega*\n";
       mensagem += `👤 Nome: ${nome}\n`;
       mensagem += `📅 Data Entrega: ${formatarDataBR(dataEntrega)}\n`;
       mensagem += `⏰ Horário: ${horario}\n`;
       mensagem += `🏠 Endere/Ref: ${enderecoRef}\n`;
       mensagem += `🚚 Frete: por conta do cliente para não moradores do Condomínio EcovillePark\n`;
-      mensagem += `\n💰 *Total: ${formatarMoeda(total)}*`;
+      mensagem += `\n💰 *Total: ${formatarMoeda(total)}*\n`;
+      mensagem += `\n💳 *Pagamento via PIX*\n`;
+      mensagem += `• Enviar o valor para a chave PIX: *suenileite@gmail.com*\n`;
+      mensagem += `• Mínimo de 50% do valor total para confirmar a reserva (*${formatarMoeda(sinalMinimo)}*)`;
+
 
 
       const url = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
