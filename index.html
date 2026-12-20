@@ -1,273 +1,88 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monte seu Bolo - Orçamento</title>
-    <style>
-        :root {
-            --primary-color: #71092a; /* Tom vinho/confeitaria */
-            --bg-color: #fdf5f7;
-            --card-bg: #ffffff;
-            --accent-green: #25d366;
-            --text-main: #333;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Delícia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background-color: #fbf3f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(107, 0, 36, 0.08);
+      text-align: center;
+    }
 
-        .container {
-            background: var(--card-bg);
-            max-width: 480px;
-            width: 100%;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            padding: 25px;
-            text-align: center;
-        }
+    h1 {
+      color: #6b0024;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 32px;
+    }
 
-        .header { margin-bottom: 25px; }
-        
-        .logo-placeholder {
-            font-weight: bold;
-            color: var(--primary-color);
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            display: block;
-        }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        h1 { font-size: 1.3rem; color: var(--primary-color); margin: 0; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      background-color: #6b0024;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
 
-        /* Progress Bar */
-        .progress-container {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 30px;
-            position: relative;
-        }
-        .progress-step {
-            width: 30px;
-            height: 30px;
-            background: #eee;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            z-index: 2;
-            transition: 0.3s;
-        }
-        .progress-step.active { background: var(--primary-color); color: white; }
+    .btn:hover {
+      background-color: #52001b;
+    }
 
-        /* Steps */
-        .step { display: none; text-align: left; animation: fadeIn 0.4s ease; }
-        .step.active { display: block; }
+    .btn:active {
+      transform: scale(0.98);
+    }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #6b0024;
+      border: 2px solid #6b0024;
+    }
 
-        h2 { font-size: 1rem; margin-bottom: 15px; border-left: 4px solid var(--primary-color); padding-left: 10px; }
-
-        .option-group { display: grid; gap: 10px; }
-
-        .option-btn {
-            border: 2px solid #eee;
-            padding: 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .option-btn:hover { border-color: var(--primary-color); background: #fff9fa; }
-        .option-btn.selected { border-color: var(--primary-color); background: var(--primary-color); color: white; }
-
-        .badge {
-            font-size: 0.7rem;
-            padding: 3px 8px;
-            border-radius: 5px;
-            background: #f0f0f0;
-            color: #666;
-        }
-        .selected .badge { background: rgba(255,255,255,0.2); color: white; }
-
-        .footer-info {
-            font-size: 0.8rem;
-            background: #f9f9f9;
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 15px;
-            color: #666;
-            line-height: 1.4;
-        }
-
-        .nav-btns { display: flex; gap: 10px; margin-top: 25px; }
-
-        button {
-            flex: 1;
-            padding: 14px;
-            border-radius: 10px;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .btn-next { background: var(--primary-color); color: white; }
-        .btn-prev { background: #e0e0e0; color: #555; }
-        .btn-whatsapp { background: var(--accent-green); color: white; width: 100%; margin-top: 20px; display: none; }
-
-    </style>
+    .btn-secondary:hover {
+      background-color: #fbf3f4;
+    }
+  </style>
 </head>
 <body>
-
-<div class="container">
-    <div class="header">
-        <span class="logo-placeholder">🎂 Cake Delícia</span>
-        <h1>Monte seu bolo de aniversário</h1>
+  <div class="card">
+    <h1>CAKEDELICIA</h1>
+    <div class="btn-group">
+      <a href="aniversario.html" class="btn">Bolo Aniversário</a>
+      <a href="delicias.html" class="btn btn-secondary">Nossas Delícias</a>
     </div>
-
-    <div class="progress-container">
-        <div class="progress-step active" id="ps1">1</div>
-        <div class="progress-step" id="ps2">2</div>
-        <div class="progress-step" id="ps3">3</div>
-    </div>
-
-    <!-- PASSO 1 -->
-    <div class="step active" id="step1">
-        <h2>Passo 01 - Para quantas pessoas?</h2>
-        <div class="option-group">
-            <!-- <div class="option-btn" onclick="select('size', '8 a 10 pessoas (13cm)', 60, this)">
-                <span>8 a 10 pessoas (13cm)</span>
-            </div> -->
-            <div class="option-btn" onclick="select('size', '10 a 15 pessoas (15cm)', 80, this)">
-                <span>10 a 15 pessoas (15cm)</span>
-            </div>
-            <div class="option-btn" onclick="select('size', '15 a 20 pessoas (20cm)', 140, this)">
-                <span>15 a 20 pessoas (20cm)</span>
-            </div>
-            <div class="option-btn" onclick="select('size', '25 a 30 pessoas (25cm)', 190, this)">
-                <span>25 a 30 pessoas (25cm)</span>
-            </div>
-        </div>
-        <div class="footer-info">
-            * O corte depende de como será feito. Em bolos de 20cm, cortes verticais podem atender até 30 pessoas.
-        </div>
-        <div class="nav-btns">
-            <button class="btn-next" onclick="next(2)">Próximo</button>
-        </div>
-    </div>
-
-    <!-- PASSO 2 -->
-    <div class="step" id="step2">
-        <h2>Passo 02 - Qual o recheio? (Escolha a Combinação ou sabor único nas duas camadas)</h2>
-        <div class="option-group">
-            <div class="option-btn" onclick="select('filling', 'Brigadeiro Gourmet', 0, this)">
-                <span>Brigadeiro Gourmet</span> <span class="badge">Tradicional</span>
-            </div>
-      	   <div class="option-btn" onclick="select('filling', 'Ninho', 0, this)">
-                <span>Ninho</span> <span class="badge">Tradicional</span>
-            </div>
-            <div class="option-btn" onclick="select('filling', 'Brigadeiro Gourmet e Ninho', 0, this)">
-                <span>Brigadeiro e Ninho</span> <span class="badge">Tradicional</span>
-            </div>
-            <div class="option-btn" onclick="select('filling', 'Doce de Leite com Beijinho', 0, this)">
-                <span>Doce de Leite/Beijinho</span> <span class="badge">Tradicional</span>
-            </div>
-            <div class="option-btn" onclick="select('filling', 'Doce de Leite com Paçoca', 0, this)">
-                <span>Doce de Leite/Paçoca</span> <span class="badge">Tradicional</span>
-            </div>
-            <div class="option-btn" onclick="select('filling', 'Beijinho (Coco)', 0, this)">
-                <span>Beijinho (Coco)</span> <span class="badge">Tradicional</span>
-            </div>
-            <div class="option-btn" onclick="select('filling', 'Geleia de Morango com Ninho', 30, this)">
-                <span>Geleia de Morango com Ninho</span> <span class="badge">Premium</span>
-            </div>
-            <div class="option-btn" onclick="select('filling', 'Geleia de Maracujá com Ninho', 30, this)">
-                <span>Geleia de Maracujá com Ninho</span> <span class="badge">Premium</span>
-            </div>
-            <!-- <div class="option-btn" onclick="select('filling', 'Castanha com Brigadeiro', 30, this)">
-                <span>Castanha com Brigadeiro</span> <span class="badge">Premium</span>
-            </div> -->
-            <!-- <div class="option-btn" onclick="select('filling', 'Ameixa com Doce de Leite', 30, this)">
-                <span>Ameixa com Doce de Leite</span> <span class="badge">Premium</span>
-            </div> -->
-        </div>
-        <div class="nav-btns">
-            <button class="btn-prev" onclick="next(1)">Voltar</button>
-            <button class="btn-next" onclick="next(3)">Próximo</button>
-        </div>
-    </div>
-
-    <!-- PASSO 3 -->
-    <div class="step" id="step3">
-        <h2>Passo 03 - Qual a massa?</h2>
-        <div class="option-group">
-            <div class="option-btn" onclick="select('dough', 'Branca (amanteigada)', 0, this)">
-                <span>Branca (amanteigada)</span>
-            </div>
-            <div class="option-btn" onclick="select('dough', 'Chocolate', 0, this)">
-                <span>Chocolate</span>
-            </div>
-        </div>
-        <div class="nav-btns">
-            <button class="btn-prev" onclick="next(2)">Voltar</button>
-        </div>
-        <button class="btn-whatsapp" id="btnZap" onclick="finalizar()">Visualizar Orçamento no ZAP</button>
-    </div>
-</div>
-
-<script>
-    let choices = {
-        size: { text: '', price: 0 },
-        filling: { text: '', price: 0 },
-        dough: { text: '', price: 0 }
-    };
-
-    function select(type, text, price, el) {
-        const parent = el.parentElement;
-        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
-        el.classList.add('selected');
-        
-        choices[type].text = text;
-        choices[type].price = price;
-
-        if(type === 'dough') document.getElementById('btnZap').style.display = 'block';
-    }
-
-    function next(s) {
-        if(s > 1 && !choices.size.text) return alert("Selecione o tamanho.");
-        if(s > 2 && !choices.filling.text) return alert("Selecione o recheio.");
-
-        document.querySelectorAll('.step').forEach(div => div.classList.remove('active'));
-        document.querySelectorAll('.progress-step').forEach(div => div.classList.remove('active'));
-        
-        document.getElementById('step'+s).classList.add('active');
-        for(let i=1; i<=s; i++) document.getElementById('ps'+i).classList.add('active');
-    }
-
-    function finalizar() {
-        const total = choices.size.price + choices.filling.price;
-        const msg = encodeURIComponent(
-            `*ORÇAMENTO - MONTE SEU BOLO*\n\n` +
-            `📏 *Tamanho:* ${choices.size.text}\n` +
-            `😋 *Recheio:* ${choices.filling.text}\n` +
-            `🍰 *Massa:* ${choices.dough.text}\n\n` +
-            `💰 *Valor Final a ser CONFIRMADO:* R$ ${total.toFixed(2).replace('.', ',')}`
-        ).replace(/%5Cn/g, '%0A');
-
-        window.open(`https://wa.me/557996035229?text=${msg}`, '_blank');
-    }
-</script>
-
+  </div>
 </body>
 </html>
