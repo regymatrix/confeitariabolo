@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta em Pergaminho & Panetone Trufado — CakeDelicia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fbf3f4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 24px 16px;
+      color: #2c1c20;
+    }
+
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      padding: 28px 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(107, 0, 36, 0.08);
+    }
+
+    .voltar {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #6b0024;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .voltar:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #6b0024;
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      color: #5c001e;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .chamada-emocional {
+      background: linear-gradient(135deg, #fbf3f4 0%, #f5e6e9 100%);
+      border: 1px solid #e5c7ce;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #3d1822;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .chamada-emocional strong {
+      color: #6b0024;
+    }
+
+    .showcase-midia {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .midia-box {
+      border: 1px solid #e5d5d8;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #fffdfd;
+    }
+
+    .midia-box img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .midia-legenda {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5c001e;
+      text-align: center;
+      background-color: #fbf3f4;
+    }
+
+    .nota-artesanal {
+      font-size: 0.84rem;
+      color: #4f3a40;
+      background-color: #fffdfd;
+      border-left: 3px solid #6b0024;
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .subsecao {
+      padding: 16px;
+      border: 1px solid #e5d5d8;
+      border-radius: 12px;
+      background-color: #fffdfd;
+      margin-bottom: 18px;
+    }
+
+    .subsecao-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #6b0024;
+      margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 3px solid #6b0024;
+    }
+
+    .produto-resumo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .produto-nome {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #2c1c20;
+    }
+
+    .produto-sub {
+      font-size: 0.8rem;
+      color: #6c5a5f;
+      margin-top: 2px;
+    }
+
+    .produto-preco {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #6b0024;
+      white-space: nowrap;
+    }
+
+    .controle-qtd {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-qtd {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background-color: #6b0024;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-qtd:hover {
+      background-color: #52001b;
+    }
+
+    .qtd-valor {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .modelos-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modelo-opcao {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #d7c3c7;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #ffffff;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .modelo-opcao.ativa {
+      border-color: #6b0024;
+      background-color: #fbf3f4;
+    }
+
+    .modelo-opcao input {
+      margin-top: 3px;
+      accent-color: #6b0024;
+    }
+
+    .modelo-titulo {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #5c001e;
+    }
+
+    .modelo-resumo {
+      font-size: 0.8rem;
+      color: #6c5a5f;
+      margin-top: 2px;
+    }
+
+    .pergaminho-preview {
+      background: #f3e5c8;
+      border: 1px solid #c9ae7a;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: inset 0 0 28px rgba(92, 54, 18, 0.22);
+      color: #3a2310;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .pergaminho-selo {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #6e4722;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .campo:last-of-type {
+      margin-bottom: 10px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2c1c20;
+      margin-bottom: 5px;
+    }
+
+    .campo input,
+    .campo select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d7c3c7;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #2c1c20;
+      background-color: #ffffff;
+    }
+
+    .campo input:focus,
+    .campo select:focus {
+      outline: none;
+      border-color: #6b0024;
+    }
+
+    .campo-dica {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #6c5a5f;
+    }
+
+    .frete-aviso {
+      font-size: 0.82rem;
+      color: #5c001e;
+      background-color: #fbf3f4;
+      padding: 10px 12px;
+      border-radius: 8px;
+      line-height: 1.35;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background-color: #fbf3f4;
+      border: 1px solid #ebd7db;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .total-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #5c001e;
+    }
+
+    .total-valor {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #6b0024;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 15px 20px;
+      background-color: #6b0024;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #52001b;
+    }
+
+    .aviso {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c5a5f;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a href="index.html" class="voltar">← Voltar para o início</a>
+
+    <header>
+      <h1>CakeDelicia</h1>
+      <div class="subtitulo">Carta em Pergaminho + Panetone Trufado</div>
+    </header>
+
+    <div class="chamada-emocional">
+      Alguns presentes acabam na última fatia. Outros ficam guardados para sempre.
+      <strong>Entregue um pergaminho tingido no café e manuscrito com bico de pena</strong> — o gesto que faz a pessoa olhar nos seus olhos e sentir: <em>“é isso, é esse momento que eu quero dar”</em>.
+    </div>
+
+    <div class="showcase-midia">
+      <div class="midia-box">
+        <img src="imagens/pergaminho.jpeg" alt="Carta em pergaminho artesanal feita à base de café">
+        <div class="midia-legenda">Pergaminho (café + bico de pena)</div>
+      </div>
+      <div class="midia-box">
+        <img src="imagens/01_Panetone_Trufado.jpg" alt="Panetone Trufado CakeDelicia">
+        <div class="midia-legenda">Acompanha Panetone Trufado</div>
+      </div>
+    </div>
+
+    <p class="nota-artesanal">
+      <strong>O presente principal é a carta:</strong> papel envelhecido artesanalmente com café e caligrafia à mão com bico de pena, acompanhado do nosso Panetone Trufado para celebrar juntos.
+    </p>
+
+    <section class="subsecao" aria-label="Quantidade do Presente">
+      <h3 class="subsecao-titulo">Seu Presente</h3>
+      <div class="produto-resumo">
+        <div>
+          <div class="produto-nome">Kit Carta Pergaminho + Panetone Trufado</div>
+          <div class="produto-sub">Carta manuscrita (bico de pena) + 01 Panetone Trufado</div>
+        </div>
+        <div class="produto-preco" id="preco-unitario">R$ 40,00</div>
+      </div>
+      <div class="produto-resumo" style="margin-bottom:0;">
+        <span style="font-size:0.88rem; font-weight:600;">Quantidade de kits:</span>
+        <div class="controle-qtd">
+          <button type="button" class="btn-qtd" onclick="alterarQtd(-1)" aria-label="Diminuir">-</button>
+          <span class="qtd-valor" id="qtd-kit">1</span>
+          <button type="button" class="btn-qtd" onclick="alterarQtd(1)" aria-label="Aumentar">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="subsecao" aria-label="Escolha o Modelo da Carta">
+      <h3 class="subsecao-titulo">Escolha o Modelo da Carta</h3>
+
+      <div class="modelos-grid" id="modelos-grid">
+        <label class="modelo-opcao ativa" data-modelo="modelo-01">
+          <input type="radio" name="modeloCarta" value="modelo-01" checked>
+          <div>
+            <div class="modelo-titulo">MODELO 01 — Mãe para filho</div>
+            <div class="modelo-resumo">“Desde o ventre eu te reguei, te cativei e te amei como a minha única flor...”</div>
+          </div>
+        </label>
+
+        <label class="modelo-opcao" data-modelo="modelo-02">
+          <input type="radio" name="modeloCarta" value="modelo-02">
+          <div>
+            <div class="modelo-titulo">MODELO 02 — Amigo para amigo(a)</div>
+            <div class="modelo-resumo">“Sinto-me feliz com a sua amizade. Sinto uma gratidão eterna...”</div>
+          </div>
+        </label>
+
+        <label class="modelo-opcao" data-modelo="modelo-03">
+          <input type="radio" name="modeloCarta" value="modelo-03">
+          <div>
+            <div class="modelo-titulo">MODELO 03 — Casal</div>
+            <div class="modelo-resumo">“Olá amor. Desde aquele instante, o seu amor se eternizou em meu coração...”</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="pergaminho-preview" id="pergaminho-preview">
+        <div class="pergaminho-selo">Prévia em pergaminho (bico de pena)</div>
+        <div id="texto-carta-preview"></div>
+      </div>
+    </section>
+
+    <section class="subsecao" aria-label="Dados Entrega">
+      <h3 class="subsecao-titulo">Dados Entrega</h3>
+
+      <div class="campo">
+        <label for="nome-cliente">Nome *</label>
+        <input type="text" id="nome-cliente" placeholder="Digite seu nome completo" required>
+      </div>
+
+      <div class="campo">
+        <label for="data-entrega">Data Entrega *</label>
+        <input type="date" id="data-entrega" required>
+      </div>
+
+      <div class="campo">
+        <label for="horario-entrega">Horário (08h às 17h)</label>
+        <select id="horario-entrega">
+          <option value="08:00">08:00</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="12:00">12:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="endereco-ref">Endere/Ref *</label>
+        <input type="text" id="endereco-ref" placeholder="Ex.: Rua..., ponto de referência ou Bloco / Apto" required>
+        <small class="campo-dica">Se Ecoville, coloque só o bloco e número do apto.</small>
+      </div>
+
+      <p class="frete-aviso">
+        Todos os custos de frete de entrega são do cliente para aqueles que não residem no Condomínio EcovillePark.
+      </p>
+    </section>
+
+    <div class="total-box">
+      <span class="total-label">Total</span>
+      <span class="total-valor" id="total-valor">R$ 40,00</span>
+    </div>
+
+    <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
+      Confirmar Pedido no WhatsApp
+    </button>
+
+    <p class="aviso">O pedido só é confirmado se enviar via WhatsApp.</p>
+  </div>
+
+  <script>
+    const TELEFONE_WHATSAPP = "5579996035229";
+    const PRECO_KIT = 40.00;
+    let qtdKit = 1;
+
+    const modelosCarta = {
+      "modelo-01": {
+        titulo: "MODELO 01 — Mãe para filho",
+        texto:
+`“...Mas ela, em si, é mais importante que todas vocês, porque foi ela que eu reguei. Porque foi ela que eu protegi sob uma redoma. Porque foi ela que abriguei do vento com todo o cuidado – disse o Pequeno Príncipe.
+... Por que é a minha rosa – continuou.”
+O Pequeno Príncipe (1943)
+
+Desde o ventre eu te reguei, te cativei e te amei como a minha única flor. Você é tão especial que, apesar de existirem muitas rosas no mundo, é indescritivelmente inigualável e insubstituível para mim. Te amo e desejo que você nunca esqueça que é uma dádiva neste mundo.`
+      },
+      "modelo-02": {
+        titulo: "MODELO 02 — Amigo para amigo(a)",
+        texto:
+`“...
+- Se você vier, por exemplo, às quatro horas da tarde, começarei a ficar feliz desde as três. Quanto mais se aproximar da hora, mais feliz eu me sentirei. Já às quatro horas, eu me agitarei e me inquietarei; descobrirei o preço da felicidade!
+”
+
+Deste modo que me alegro quando estou ao teu lado. Às vezes fazendo coisas sérias, ou às vezes simplesmente pequenas coisas especiais.
+Sinto-me feliz com a sua amizade. Sinto-me feliz com as boas lembranças que construímos. Sinto uma gratidão eterna por essa grande amizade.`
+      },
+      "modelo-03": {
+        titulo: "MODELO 03 — Casal",
+        texto:
+`Olá amor.
+
+“...
+– O que significa “cativar”? – disse o Pequeno Príncipe.
+– ... É uma coisa por demais esquecida. Mas, se você me cativar, precisaremos um do outro. Você será para mim única no mundo. Eu serei para você único no mundo – disse a Raposa.
+” Antoine de Saint-Exupéry (O Pequeno Príncipe, 1943)
+
+Radiante é a lembrança do primeiro momento em que te conheci. Desde aquele instante, o seu amor, singular e inigualável, se eternizou em meu coração.
+Você se tornou insubstituível para mim e sinto que também me tornei insubstituível para você. Desejo você ao meu lado eternamente. Te amo.`
+      }
+    };
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function formatarDataBR(dataISO) {
+      const [ano, mes, dia] = dataISO.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function alterarQtd(delta) {
+      const nova = qtdKit + delta;
+      if (nova < 1) return;
+      qtdKit = nova;
+      document.getElementById("qtd-kit").textContent = qtdKit;
+      document.getElementById("total-valor").textContent = formatarMoeda(qtdKit * PRECO_KIT);
+    }
+
+    function atualizarPreviewCarta() {
+      const selecionado = document.querySelector('input[name="modeloCarta"]:checked').value;
+      document.getElementById("texto-carta-preview").textContent = modelosCarta[selecionado].texto;
+
+      document.querySelectorAll(".modelo-opcao").forEach(el => {
+        el.classList.toggle("ativa", el.dataset.modelo === selecionado);
+      });
+    }
+
+    document.querySelectorAll('input[name="modeloCarta"]').forEach(radio => {
+      radio.addEventListener("change", atualizarPreviewCarta);
+    });
+
+    function enviarWhatsApp() {
+      const nomeInput = document.getElementById("nome-cliente");
+      const dataInput = document.getElementById("data-entrega");
+      const horarioInput = document.getElementById("horario-entrega");
+      const enderecoInput = document.getElementById("endereco-ref");
+      const modeloKey = document.querySelector('input[name="modeloCarta"]:checked').value;
+
+      const nome = nomeInput.value.trim();
+      const dataEntrega = dataInput.value;
+      const horario = horarioInput.value;
+      const enderecoRef = enderecoInput.value.trim();
+
+      if (!nome) {
+        alert("Por favor, preencha o seu nome em Dados Entrega.");
+        nomeInput.focus();
+        return;
+      }
+      if (!dataEntrega) {
+        alert("Por favor, informe a Data Entrega.");
+        dataInput.focus();
+        return;
+      }
+      if (!enderecoRef) {
+        alert("Por favor, preencha Endere/Ref em Dados Entrega.");
+        enderecoInput.focus();
+        return;
+      }
+
+      const total = qtdKit * PRECO_KIT;
+      const sinalMinimo = total * 0.5;
+      const modelo = modelosCarta[modeloKey];
+
+      let mensagem = "💌 *CakeDelicia* — Presente: Carta em Pergaminho + Panetone Trufado\n\n";
+      mensagem += `• ${qtdKit}x Kit Carta Pergaminho + 01 Panetone Trufado (${formatarMoeda(PRECO_KIT)} un.) — *${formatarMoeda(total)}*\n`;
+      mensagem += `• Modelo escolhido: *${modelo.titulo}* (feito à base de café, bico de pena)\n`;
+      mensagem += "\n📍 *Dados Entrega*\n";
+      mensagem += `👤 Nome: ${nome}\n`;
+      mensagem += `📅 Data Entrega: ${formatarDataBR(dataEntrega)}\n`;
+      mensagem += `⏰ Horário: ${horario}\n`;
+      mensagem += `🏠 Endere/Ref: ${enderecoRef}\n`;
+      mensagem += `🚚 Frete: por conta do cliente para não moradores do Condomínio EcovillePark\n`;
+      mensagem += `\n💰 *Total: ${formatarMoeda(total)}*\n`;
+      mensagem += `\n💳 *Pagamento via PIX*\n`;
+      mensagem += `• Enviar o valor para a chave PIX: *suenileite@gmail.com*\n`;
+      mensagem += `• Mínimo de 50% do valor total para confirmar a reserva (*${formatarMoeda(sinalMinimo)}*)`;
+
+      const url = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+      const novaJanela = window.open(url, "_blank", "noopener,noreferrer");
+      if (!novaJanela) {
+        window.location.assign(url);
+      }
+    }
+
+    atualizarPreviewCarta();
+
+    const dataInput = document.getElementById("data-entrega");
+    const hoje = new Date();
+    const yyyy = hoje.getFullYear();
+    const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dd = String(hoje.getDate()).padStart(2, "0");
+    dataInput.min = `${yyyy}-${mm}-${dd}`;
+  </script>
+</body>
+</html>
