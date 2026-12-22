@@ -388,7 +388,7 @@
           <div class="produto-nome">Kit Carta Pergaminho + Panetone Trufado</div>
           <div class="produto-sub">Carta manuscrita (bico de pena) + 01 Panetone Trufado</div>
         </div>
-        <div class="produto-preco" id="preco-unitario">R$ 50,00</div>
+        <div class="produto-preco" id="preco-unitario">R$ 37,00</div>
       </div>
       <div class="produto-resumo" style="margin-bottom:0;">
         <span style="font-size:0.88rem; font-weight:600;">Quantidade de kits:</span>
@@ -423,7 +423,7 @@
         <label class="modelo-opcao" data-modelo="modelo-03">
           <input type="radio" name="modeloCarta" value="modelo-03">
           <div>
-            <div class="modelo-titulo">MODELO 03 — Casal/Namorado(a)</div>
+            <div class="modelo-titulo">MODELO 03 — Casal</div>
             <div class="modelo-resumo">“Olá amor. Desde aquele instante, o seu amor se eternizou em meu coração...”</div>
           </div>
         </label>
@@ -478,6 +478,11 @@
         <small class="campo-dica">Se Ecoville, coloque só o bloco e número do apto.</small>
       </div>
 
+      <div class="campo">
+        <label for="nome-presenteado">Nome da pessoa a presentear *</label>
+        <input type="text" id="nome-presenteado" placeholder="Digite o nome de quem vai receber a carta" required>
+      </div>
+
       <p class="frete-aviso">
         Todos os custos de frete de entrega são do cliente para aqueles que não residem no Condomínio EcovillePark.
       </p>
@@ -485,7 +490,7 @@
 
     <div class="total-box">
       <span class="total-label">Total</span>
-      <span class="total-valor" id="total-valor">R$ 50,00</span>
+      <span class="total-valor" id="total-valor">R$ 37,00</span>
     </div>
 
     <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
@@ -497,7 +502,7 @@
 
   <script>
     const TELEFONE_WHATSAPP = "5579996035229";
-    const PRECO_KIT = 50.00;
+    const PRECO_KIT = 37.00;
     let qtdKit = 1;
 
     const modelosCarta = {
@@ -521,7 +526,7 @@ Deste modo que me alegro quando estou ao teu lado. Às vezes fazendo coisas sér
 Sinto-me feliz com a sua amizade. Sinto-me feliz com as boas lembranças que construímos. Sinto uma gratidão eterna por essa grande amizade.`
       },
       "modelo-03": {
-        titulo: "MODELO 03 — Casal/Namorado(a)",
+        titulo: "MODELO 03 — Casal",
         texto:
 `Olá amor.
 
@@ -583,12 +588,14 @@ Em todo o mundo, em todo o universo, entre tantas flores existentes, és única 
       const dataInput = document.getElementById("data-entrega");
       const horarioInput = document.getElementById("horario-entrega");
       const enderecoInput = document.getElementById("endereco-ref");
+      const presenteadoInput = document.getElementById("nome-presenteado");
       const modeloKey = document.querySelector('input[name="modeloCarta"]:checked').value;
 
       const nome = nomeInput.value.trim();
       const dataEntrega = dataInput.value;
       const horario = horarioInput.value;
       const enderecoRef = enderecoInput.value.trim();
+      const nomePresenteado = presenteadoInput.value.trim();
 
       if (!nome) {
         alert("Por favor, preencha o seu nome em Dados Entrega.");
@@ -605,6 +612,11 @@ Em todo o mundo, em todo o universo, entre tantas flores existentes, és única 
         enderecoInput.focus();
         return;
       }
+      if (!nomePresenteado) {
+        alert("Por favor, informe o nome da pessoa a presentear.");
+        presenteadoInput.focus();
+        return;
+      }
 
       const total = qtdKit * PRECO_KIT;
       const sinalMinimo = total * 0.5;
@@ -618,6 +630,7 @@ Em todo o mundo, em todo o universo, entre tantas flores existentes, és única 
       mensagem += `📅 Data Entrega: ${formatarDataBR(dataEntrega)}\n`;
       mensagem += `⏰ Horário: ${horario}\n`;
       mensagem += `🏠 Endere/Ref: ${enderecoRef}\n`;
+      mensagem += `🎁 Presentear: ${nomePresenteado}\n`;
       mensagem += `🚚 Frete: por conta do cliente para não moradores do Condomínio EcovillePark\n`;
       mensagem += `\n💰 *Total: ${formatarMoeda(total)}*\n`;
       mensagem += `\n💳 *Pagamento via PIX*\n`;
