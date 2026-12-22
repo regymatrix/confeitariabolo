@@ -354,7 +354,7 @@
 </head>
 <body>
   <div class="card">
-    <!-- <a href="index.html" class="voltar">← Voltar para o início</a> -->
+    <a href="index.html" class="voltar">← Voltar para o início</a>
 
     <header>
       <h1>CakeDelicia</h1>
@@ -377,9 +377,9 @@
       </div>
     </div>
 
-    <!-- <p class="nota-artesanal">
+    <p class="nota-artesanal">
       <strong>O presente principal é a carta:</strong> papel envelhecido artesanalmente com café e caligrafia à mão com bico de pena, acompanhado do nosso Panetone Trufado para celebrar juntos.
-    </p> -->
+    </p>
 
     <section class="subsecao" aria-label="Quantidade do Presente">
       <h3 class="subsecao-titulo">Seu Presente</h3>
@@ -388,7 +388,7 @@
           <div class="produto-nome">Kit Carta Pergaminho + Panetone Trufado</div>
           <div class="produto-sub">Carta manuscrita (bico de pena) + 01 Panetone Trufado</div>
         </div>
-        <div class="produto-preco" id="preco-unitario">R$ 40,00</div>
+        <div class="produto-preco" id="preco-unitario">R$ 50,00</div>
       </div>
       <div class="produto-resumo" style="margin-bottom:0;">
         <span style="font-size:0.88rem; font-weight:600;">Quantidade de kits:</span>
@@ -425,6 +425,14 @@
           <div>
             <div class="modelo-titulo">MODELO 03 — Casal</div>
             <div class="modelo-resumo">“Olá amor. Desde aquele instante, o seu amor se eternizou em meu coração...”</div>
+          </div>
+        </label>
+
+        <label class="modelo-opcao" data-modelo="modelo-04">
+          <input type="radio" name="modeloCarta" value="modelo-04">
+          <div>
+            <div class="modelo-titulo">MODELO 04 — Filho para Pais</div>
+            <div class="modelo-resumo">“De uma pequena criança, o tempo me fez adulto, mas jamais me esqueci...”</div>
           </div>
         </label>
       </div>
@@ -477,7 +485,7 @@
 
     <div class="total-box">
       <span class="total-label">Total</span>
-      <span class="total-valor" id="total-valor">R$ 40,00</span>
+      <span class="total-valor" id="total-valor">R$ 50,00</span>
     </div>
 
     <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
@@ -489,7 +497,7 @@
 
   <script>
     const TELEFONE_WHATSAPP = "5579996035229";
-    const PRECO_KIT = 40.00;
+    const PRECO_KIT = 50.00;
     let qtdKit = 1;
 
     const modelosCarta = {
@@ -524,6 +532,16 @@ Sinto-me feliz com a sua amizade. Sinto-me feliz com as boas lembranças que con
 
 Radiante é a lembrança do primeiro momento em que te conheci. Desde aquele instante, o seu amor, singular e inigualável, se eternizou em meu coração.
 Você se tornou insubstituível para mim e sinto que também me tornei insubstituível para você. Desejo você ao meu lado eternamente. Te amo.`
+      },
+      "modelo-04": {
+        titulo: "MODELO 04 — Filho para Pais",
+        texto:
+`“...
+Se alguém gosta de uma flor da qual só existe um exemplar dentre milhões de estrelas, isso é suficiente para ele seja feliz quando a olha. Ela diz a si mesmo: ‘Minha flor está ali, em algum lugar...’ – Disse o Pequeno Príncipe.
+”
+
+De uma pequena criança, o tempo me fez adulto, mas jamais me esqueci do ser tão especial que me amou antes mesmo de eu nascer. Desde o meu primeiro choro e o meu primeiro sorriso, esteve ao meu lado. Estava lá na minha primeira caminhada, na minha primeira vitória, na primeira conquista da minha vida.
+Em todo o mundo, em todo o universo, entre tantas flores existentes, és única para mim. Obrigado por existir e por me fazer existir.`
       }
     };
 
