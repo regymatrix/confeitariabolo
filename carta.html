@@ -388,7 +388,7 @@
           <div class="produto-nome">Kit Carta Pergaminho + Panetone Trufado</div>
           <div class="produto-sub">Carta manuscrita (bico de pena) + 01 Panetone Trufado</div>
         </div>
-        <div class="produto-preco" id="preco-unitario">R$ 37,00</div>
+        <div class="produto-preco" id="preco-unitario">R$ 50,00</div>
       </div>
       <div class="produto-resumo" style="margin-bottom:0;">
         <span style="font-size:0.88rem; font-weight:600;">Quantidade de kits:</span>
@@ -490,7 +490,7 @@
 
     <div class="total-box">
       <span class="total-label">Total</span>
-      <span class="total-valor" id="total-valor">R$ 37,00</span>
+      <span class="total-valor" id="total-valor">R$ 50,00</span>
     </div>
 
     <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
@@ -502,7 +502,7 @@
 
   <script>
     const TELEFONE_WHATSAPP = "5579996035229";
-    const PRECO_KIT = 37.00;
+    const PRECO_KIT = 50.00;
     let qtdKit = 1;
 
     const modelosCarta = {
@@ -567,6 +567,7 @@ Em todo o mundo, em todo o universo, entre tantas flores existentes, és única 
       if (nova < 1) return;
       qtdKit = nova;
       document.getElementById("qtd-kit").textContent = qtdKit;
+      document.getElementById("preco-unitario").textContent = formatarMoeda(PRECO_KIT);
       document.getElementById("total-valor").textContent = formatarMoeda(qtdKit * PRECO_KIT);
     }
 
@@ -644,6 +645,7 @@ Em todo o mundo, em todo o universo, entre tantas flores existentes, és única 
       }
     }
 
+    alterarQtd(0);
     atualizarPreviewCarta();
 
     const dataInput = document.getElementById("data-entrega");
